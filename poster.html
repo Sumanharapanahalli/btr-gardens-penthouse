@@ -4,226 +4,153 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TO-LET Poster – 53, BTR Gardens, Kudlu Main Road</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
   <style>
-    @page {
-      size: A4 portrait;
-      margin: 0;
+    :root {
+      --ink: #1c1b18;
+      --paper: #fffdf8;
+      --green: #1f4d3a;
+      --saffron: #f2b01e;
+      --mute: #5b574e;
     }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: #e7e5e4;
-    }
-    .a4-sheet {
-      width: 210mm;
-      min-height: 297mm;
-      background: #ffffff;
-      margin: 16px auto;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; margin: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #d9d6cf; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    /* Screen-only controls */
+    .bar { max-width: 210mm; margin: 12px auto; background: var(--ink); color: #fff; padding: 12px 14px; border-radius: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+    .bar label { display: block; font-size: 12px; color: #cfcabd; margin-bottom: 4px; }
+    .bar .field { flex: 1 1 280px; }
+    .bar .row { display: flex; gap: 8px; }
+    .bar input { flex: 1; background: #2c2a26; border: 1px solid #4a463e; border-radius: 6px; padding: 7px 9px; color: #fff; font-size: 14px; }
+    .bar button { border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+    .bar .update { background: #2f7a5a; color: #fff; }
+    .bar .print { background: var(--saffron); color: var(--ink); font-size: 14px; }
+    .bar button:focus-visible, .bar input:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+
+    /* A4 sheet: the photo is the flexible row, so no dead space is possible */
+    .sheet { width: 210mm; height: 297mm; margin: 0 auto 16px; background: var(--paper); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.2); }
     @media print {
-      body { background: #ffffff; margin: 0; }
-      .no-print { display: none !important; }
-      .a4-sheet {
-        margin: 0;
-        box-shadow: none;
-        width: 210mm;
-        height: 297mm;
-        page-break-after: avoid;
-      }
+      body { background: #fff; }
+      .bar { display: none; }
+      .sheet { margin: 0; box-shadow: none; }
     }
+
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 8mm; padding: 7mm 10mm 5mm; background: var(--ink); color: #fff; border-bottom: 2mm solid var(--saffron); }
+    .head h1 { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 64pt; line-height: .9; letter-spacing: -.01em; }
+    .head .what { text-align: right; }
+    .head .what b { display: block; font-size: 17pt; font-weight: 800; color: var(--saffron); line-height: 1.15; }
+    .head .what span { font-size: 11.5pt; color: #e7e3d8; }
+
+    .photo { position: relative; flex: 1 1 0; min-height: 0; background: var(--ink); overflow: hidden; }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transform: scale(1.18); transform-origin: 88% 55%; }
+    .price { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; background: linear-gradient(to top, rgba(0,0,0,.88), rgba(0,0,0,0)); color: #fff; padding: 14mm 10mm 5mm; }
+    .price p { font-size: 11pt; color: #ece8dc; font-weight: 600; }
+    .price strong { display: block; font-family: 'Playfair Display', serif; font-size: 34pt; line-height: 1.05; font-weight: 900; color: #fff; }
+    .price .r { text-align: right; }
+
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--green); color: #fff; }
+    .facts div { padding: 4mm 3mm; text-align: center; border-left: .3mm solid rgba(255,255,255,.25); }
+    .facts div:first-child { border-left: 0; }
+    .facts b { display: block; font-size: 17pt; font-weight: 800; line-height: 1.1; }
+    .facts span { font-size: 10pt; color: #d3e4da; }
+
+    .info { padding: 5mm 10mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; font-size: 12pt; font-weight: 600; line-height: 1.3; }
+    .info li { list-style: none; padding-left: 5mm; position: relative; }
+    .info li::before { content: ""; position: absolute; left: 0; top: .55em; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--green); }
+
+    .contact { display: flex; align-items: center; justify-content: space-between; gap: 8mm; margin: 0 10mm 5mm; padding: 4mm 5mm; border: 1.2mm solid var(--ink); border-radius: 4mm; }
+    .contact .addr { font-size: 11.5pt; color: var(--mute); font-weight: 600; }
+    .contact .addr b { color: var(--ink); }
+    .contact .phone { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 30pt; line-height: 1.05; margin: 1mm 0; }
+    .contact .say { font-size: 11.5pt; font-weight: 600; }
+    .qr { flex: none; text-align: center; font-size: 10pt; font-weight: 700; }
+    .qr img { display: block; width: 36mm; height: 36mm; margin: 0 auto 1mm; }
+
+    .tabs { display: grid; grid-template-columns: repeat(6, 1fr); border-top: .4mm dashed #8d887c; height: 38mm; }
+    .tabs div { border-left: .4mm dashed #8d887c; display: flex; align-items: center; justify-content: center; }
+    .tabs div:first-child { border-left: 0; }
+    .tabs p { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 11pt; font-weight: 800; line-height: 1.25; }
+    .tabs small { display: block; font-size: 8.5pt; font-weight: 600; color: var(--mute); }
   </style>
 </head>
 <body>
 
-  <!-- Print & QR Control Bar (Hidden when printing) -->
-  <div class="no-print max-w-3xl mx-auto mt-4 mb-2 bg-stone-900 text-white p-4 rounded-xl shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3">
-    <div class="flex-1 w-full">
-      <label class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold mb-1">
-        Website URL for QR Code (paste your GitHub Pages / Netlify link here before printing):
-      </label>
-      <div class="flex gap-2">
-        <input id="siteUrlInput" type="url"
-               value="https://youtu.be/RDJpzQc1sfE"
-               placeholder="https://your-username.github.io/penthouse/"
-               class="flex-1 bg-stone-800 border border-stone-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
-        <button onclick="updateQR()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
-          Update QR
-        </button>
+  <div class="bar">
+    <div class="field">
+      <label for="siteUrlInput">Website address for the QR code</label>
+      <div class="row">
+        <input id="siteUrlInput" type="url" value="https://sumanharapanahalli.github.io/btr-gardens-penthouse/" />
+        <button class="update" onclick="updateQR()">Update QR</button>
       </div>
     </div>
-    <button onclick="window.print()" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold px-5 py-2.5 rounded-xl text-sm shadow cursor-pointer shrink-0">
-      🖨️ Print A4 Poster
-    </button>
+    <button class="print" onclick="window.print()">Print A4 poster</button>
   </div>
 
-  <!-- A4 Printable Poster Sheet -->
-  <div class="a4-sheet border-4 border-stone-900">
-
-    <!-- Top Banner -->
-    <div class="bg-stone-900 text-white px-7 py-4 text-center border-b-4 border-amber-400">
-      <div class="flex items-center justify-between gap-2">
-        <span class="bg-amber-400 text-stone-950 font-black tracking-wider uppercase text-[11px] px-3 py-0.5 rounded-full">
-          Direct Owner • Zero Brokerage
-        </span>
-        <span class="text-amber-300 font-extrabold text-xs uppercase tracking-wider">
-          Available Now • 3rd Floor w/ Lift
-        </span>
+  <main class="sheet">
+    <header class="head">
+      <h1>TO-LET</h1>
+      <div class="what">
+        <b>2,400 sq.ft 2BHK Duplex Penthouse</b>
+        <span>+ ~700 sq.ft private terrace · 3rd floor with lift</span>
       </div>
-      <div class="mt-2 flex items-baseline justify-center gap-4">
-        <h1 class="text-5xl font-black tracking-tight text-white leading-none">TO-LET</h1>
-        <div class="text-left">
-          <p class="text-lg font-extrabold text-amber-300 leading-tight">2,400 SQ.FT 2BHK DUPLEX PENTHOUSE</p>
-          <p class="text-xs text-stone-300">Built for Personal Use • + ~700 Sq.Ft Private Terrace</p>
-        </div>
-      </div>
-    </div>
+    </header>
 
-    <!-- Hero Property Photo Banner -->
-    <div class="relative h-56 w-full overflow-hidden border-b-4 border-stone-900 bg-stone-900">
+    <section class="photo">
       <img src="hall.jpg"
            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='Hall.jpeg';}else{this.src='https://img.youtube.com/vi/RDJpzQc1sfE/maxresdefault.jpg';}"
-           alt="Double-Height Living Hall at 53 BTR Gardens"
-           class="w-full h-full object-cover object-center" />
-      <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-6 py-2.5 flex items-center justify-between text-white">
-        <span class="text-xs font-bold tracking-wide">✨ Double-Height 27x18 Living Hall • Upper Mezzanine • Separate Pooja Room</span>
-        <span class="text-[11px] font-extrabold bg-emerald-600 px-2.5 py-0.5 rounded">3-Side Open</span>
+           alt="Double-height living hall with granite staircase" />
+      <div class="price">
+        <p>Monthly rent<strong>₹50,000</strong></p>
+        <p class="r">Security deposit<strong>₹2,00,000</strong></p>
       </div>
-    </div>
+    </section>
 
-    <!-- Price & Key Metrics Strip -->
-    <div class="grid grid-cols-3 bg-emerald-900 text-white border-b-4 border-stone-900 text-center divide-x divide-emerald-700">
-      <div class="py-2.5 px-3">
-        <p class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">Monthly Rent</p>
-        <p class="text-2xl font-black">₹50,000</p>
+    <section class="facts">
+      <div><b>2</b><span>Master bedrooms</span></div>
+      <div><b>27×18</b><span>Double-height hall</span></div>
+      <div><b>3-side</b><span>Open, bright</span></div>
+      <div><b>Now</b><span>Ready to move in</span></div>
+    </section>
+
+    <ul class="info">
+      <li>Upper family hall and separate Pooja room</li>
+      <li>Modular kitchen with chimney, hob and RO</li>
+      <li>Private terrace plus 30×12 sit-out</li>
+      <li>Cauvery and layout water, gated community</li>
+    </ul>
+
+    <section class="contact">
+      <div>
+        <p class="addr"><b>53, BTR Gardens</b>, Kudlu Main Road, Bengaluru</p>
+        <p class="phone">+353-899725421</p>
+        <p class="say">WhatsApp the owner directly. No brokerage.</p>
       </div>
-      <div class="py-2.5 px-3">
-        <p class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">Security Deposit</p>
-        <p class="text-2xl font-black">₹2,00,000</p>
+      <div class="qr">
+        <img id="qrImage" alt="QR code to the listing website"
+             src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fsumanharapanahalli.github.io%2Fbtr-gardens-penthouse%2F" />
+        Scan for photos and video
       </div>
-      <div class="py-2.5 px-3">
-        <p class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">Built-up + Terrace</p>
-        <p class="text-xl font-black">2,400 Sq.Ft <span class="text-xs font-normal text-emerald-200">+ 700 Terr.</span></p>
-      </div>
-    </div>
+    </section>
 
-    <!-- Main Body Content -->
-    <div class="px-7 py-3.5 flex-1 flex flex-col justify-between space-y-3">
-
-      <!-- Highlights Grid -->
-      <div class="grid grid-cols-2 gap-3.5">
-        <div class="bg-stone-50 border-2 border-stone-200 rounded-xl p-3">
-          <h2 class="text-xs font-black uppercase tracking-wider text-emerald-900 border-b border-stone-200 pb-1 mb-1.5">
-            Spacious Duplex Layout
-          </h2>
-          <ul class="space-y-1 text-xs text-stone-800 font-medium leading-snug">
-            <li>• <strong>2 Master Bedrooms</strong> (wardrobes & attached baths)</li>
-            <li>• <strong>2 Halls:</strong> 27x18 Lower Living + Upper Family Hall</li>
-            <li>• <strong>Separate Pooja Room</strong> with glass-wood door</li>
-            <li>• <strong>Modular Kitchen:</strong> Chimney, hob, RO & utility</li>
-            <li>• <strong>~700 Sq.Ft Private Terrace</strong> + 30x12 sit-out</li>
-          </ul>
-        </div>
-
-        <div class="bg-stone-50 border-2 border-stone-200 rounded-xl p-3">
-          <h2 class="text-xs font-black uppercase tracking-wider text-emerald-900 border-b border-stone-200 pb-1 mb-1.5">
-            Ventilation & Amenities
-          </h2>
-          <ul class="space-y-1 text-xs text-stone-800 font-medium leading-snug">
-            <li>• <strong>3-Side Open House</strong> – bright light & cross-breeze</li>
-            <li>• <strong>3rd Floor with Lift</strong> in peaceful gated community</li>
-            <li>• <strong>North & East Facing</strong> entrance doors</li>
-            <li>• <strong>Cauvery + Layout Water</strong> 24/7 supply</li>
-            <li>• <strong>1,200 Sq.Ft per Floor</strong> – ready for immediate move-in</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Address Box -->
-      <div class="bg-amber-50 border-2 border-amber-400 rounded-xl px-4 py-2 text-center">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-amber-900">Property Location</p>
-        <p class="text-base font-black text-stone-900">53, BTR Gardens, Kudlu Main Road, Bengaluru</p>
-      </div>
-
-      <!-- Contact + QR Code Box -->
-      <div class="border-4 border-stone-900 rounded-2xl p-3.5 flex items-center justify-between gap-4 bg-white">
-        <div class="space-y-1">
-          <span class="inline-block bg-emerald-700 text-white text-[11px] font-bold uppercase px-2.5 py-0.5 rounded">
-            WhatsApp Owner Directly
-          </span>
-          <p class="text-3xl font-black text-stone-900 tracking-tight">+353-899725421</p>
-          <p class="text-xs text-stone-600 font-medium leading-snug">
-            Scan the QR code to view the <strong>full website, photos & video walkthrough</strong>, or WhatsApp directly to schedule a visit.
-          </p>
-        </div>
-
-        <div class="shrink-0 text-center bg-stone-50 p-2 rounded-xl border-2 border-stone-300">
-          <img id="qrImage"
-               src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fyoutu.be%2FRDJpzQc1sfE"
-               alt="Scan for Website & Video Tour"
-               class="w-24 h-24 mx-auto" />
-          <p class="text-[9px] font-extrabold uppercase tracking-wider text-stone-800 mt-1">Scan for Video & Site</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom Tear-Off Strips (6 Tabs) -->
-    <div class="border-t-2 border-dashed border-stone-400 bg-stone-50">
-      <div class="text-center text-[9px] font-bold uppercase tracking-widest text-stone-500 py-0.5 border-b border-dashed border-stone-300">
-        ✂ Tear Off Contact Strip Below ✂
-      </div>
-      <div class="grid grid-cols-6 divide-x divide-dashed divide-stone-400 text-center">
-        <div class="py-2.5 px-1">
-          <p class="text-[10px] font-black text-emerald-900">2BHK DUPLEX</p>
-          <p class="text-[9px] text-stone-600">53 BTR Gardens</p>
-          <p class="text-[11px] font-black text-stone-900 mt-0.5">+353-899725421</p>
-          <p class="text-[9px] font-semibold text-emerald-700">WhatsApp</p>
-        </div>
-        <div class="py-2.5 px-1">
-          <p class="text-[10px] font-black text-emerald-900">2BHK DUPLEX</p>
-          <p class="text-[9px] text-stone-600">53 BTR Gardens</p>
-          <p class="text-[11px] font-black text-stone-900 mt-0.5">+353-899725421</p>
-          <p class="text-[9px] font-semibold text-emerald-700">WhatsApp</p>
-        </div>
-        <div class="py-2.5 px-1">
-          <p class="text-[10px] font-black text-emerald-900">2BHK DUPLEX</p>
-          <p class="text-[9px] text-stone-600">53 BTR Gardens</p>
-          <p class="text-[11px] font-black text-stone-900 mt-0.5">+353-899725421</p>
-          <p class="text-[9px] font-semibold text-emerald-700">WhatsApp</p>
-        </div>
-        <div class="py-2.5 px-1">
-          <p class="text-[10px] font-black text-emerald-900">2BHK DUPLEX</p>
-          <p class="text-[9px] text-stone-600">53 BTR Gardens</p>
-          <p class="text-[11px] font-black text-stone-900 mt-0.5">+353-899725421</p>
-          <p class="text-[9px] font-semibold text-emerald-700">WhatsApp</p>
-        </div>
-        <div class="py-2.5 px-1">
-          <p class="text-[10px] font-black text-emerald-900">2BHK DUPLEX</p>
-          <p class="text-[9px] text-stone-600">53 BTR Gardens</p>
-          <p class="text-[11px] font-black text-stone-900 mt-0.5">+353-899725421</p>
-          <p class="text-[9px] font-semibold text-emerald-700">WhatsApp</p>
-        </div>
-        <div class="py-2.5 px-1">
-          <p class="text-[10px] font-black text-emerald-900">2BHK DUPLEX</p>
-          <p class="text-[9px] text-stone-600">53 BTR Gardens</p>
-          <p class="text-[11px] font-black text-stone-900 mt-0.5">+353-899725421</p>
-          <p class="text-[9px] font-semibold text-emerald-700">WhatsApp</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
+    <footer class="tabs" aria-label="Tear-off strips">
+      <div><p>2BHK Duplex · 53 BTR Gardens<small>WhatsApp +353-899725421</small></p></div>
+      <div><p>2BHK Duplex · 53 BTR Gardens<small>WhatsApp +353-899725421</small></p></div>
+      <div><p>2BHK Duplex · 53 BTR Gardens<small>WhatsApp +353-899725421</small></p></div>
+      <div><p>2BHK Duplex · 53 BTR Gardens<small>WhatsApp +353-899725421</small></p></div>
+      <div><p>2BHK Duplex · 53 BTR Gardens<small>WhatsApp +353-899725421</small></p></div>
+      <div><p>2BHK Duplex · 53 BTR Gardens<small>WhatsApp +353-899725421</small></p></div>
+    </footer>
+  </main>
 
   <script>
     function updateQR() {
       const url = document.getElementById('siteUrlInput').value.trim();
       if (!url) return;
       document.getElementById('qrImage').src =
-        'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(url);
+        'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(url);
     }
   </script>
 </body>
