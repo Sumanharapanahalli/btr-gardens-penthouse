@@ -147,48 +147,30 @@
   <section id="walkthrough" class="py-12 sm:py-16 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Full Property Walkthrough</span>
-        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Video Tour of the Duplex Penthouse</h2>
-        <p class="text-stone-600 text-sm sm:text-base mt-1">Walk through the lower floor, the upper floor and the terrace.</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Video Tour · with narration</span>
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-stone-900 mt-1">See Every Room in 90 Seconds</h2>
+        <p class="text-stone-600 text-sm sm:text-base mt-1">Lower floor, upper floor and terrace, with every room size. Turn the sound on.</p>
       </div>
       <a href="https://youtu.be/RDJpzQc1sfE" target="_blank" rel="noopener noreferrer"
          class="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition shrink-0">
-        Watch on YouTube
+        Full 4:25 walkthrough on YouTube
       </a>
     </div>
 
-    <div class="bg-stone-900 rounded-2xl overflow-hidden shadow-xl border border-stone-200">
-      <div id="videoContainer" class="relative aspect-video w-full bg-stone-950">
-        <iframe id="ytIframe" class="w-full h-full hidden" src="" title="53 BTR Gardens Duplex Penthouse Walkthrough"
-                frameborder="0" referrerpolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen></iframe>
+    <div class="mx-auto max-w-sm bg-stone-900 rounded-2xl overflow-hidden shadow-xl border border-stone-200">
+      <video id="reel" class="w-full aspect-[9/16] bg-black" src="reel.mp4" poster="reel-poster.jpg"
+             controls playsinline preload="metadata" aria-label="Narrated video tour of the 3 BHK duplex penthouse"></video>
 
-        <div id="videoPoster" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-stone-900">
-          <img src="hall.jpg"
-               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='Hall.jpeg';}else{this.src='https://img.youtube.com/vi/RDJpzQc1sfE/maxresdefault.jpg';}"
-               alt="Walkthrough preview" class="absolute inset-0 w-full h-full object-cover opacity-50" />
-          <div class="relative z-10 max-w-md space-y-4">
-            <button onclick="playWalkthrough(0)"
-                    class="mx-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-2xl transition transform hover:scale-105 cursor-pointer"
-                    aria-label="Play property walkthrough video">
-              <svg class="w-8 h-8 fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </button>
-            <div>
-              <p class="text-white font-bold text-lg sm:text-xl drop-shadow">Play Full Home Walkthrough (4:25)</p>
-              <p class="text-stone-100 text-xs sm:text-sm mt-1">Or <a href="https://youtu.be/RDJpzQc1sfE" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-amber-300 hover:text-amber-200">open directly in YouTube</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-stone-900 px-4 py-3 border-t border-stone-800 flex flex-wrap items-center gap-2 text-xs">
+      <div class="bg-stone-900 px-3 py-3 border-t border-stone-800 flex flex-wrap items-center gap-2 text-xs">
         <span class="text-stone-400 font-semibold mr-1">Jump to:</span>
-        <button onclick="playWalkthrough(0)" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-emerald-700 text-stone-200 hover:text-white transition cursor-pointer">0:00 Entrance & Living</button>
-        <button onclick="playWalkthrough(52)" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-emerald-700 text-stone-200 hover:text-white transition cursor-pointer">0:52 Kitchen & Dining</button>
-        <button onclick="playWalkthrough(95)" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-emerald-700 text-stone-200 hover:text-white transition cursor-pointer">1:35 Puja Room & Stairs</button>
-        <button onclick="playWalkthrough(135)" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-emerald-700 text-stone-200 hover:text-white transition cursor-pointer">2:15 Upper Floor</button>
-        <button onclick="playWalkthrough(210)" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-emerald-700 text-stone-200 hover:text-white transition cursor-pointer">3:30 Terrace</button>
+        <button onclick="playReel(8)" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-emerald-700 text-stone-200 hover:text-white transition cursor-pointer">Entrance</button>
+        <button onclick="playReel(15.5)" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-emerald-700 text-stone-200 hover:text-white transition cursor-pointer">Hall</button>
+        <button onclick="playReel(23)" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-emerald-700 text-stone-200 hover:text-white transition cursor-pointer">Puja Room</button>
+        <button onclick="playReel(30)" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-emerald-700 text-stone-200 hover:text-white transition cursor-pointer">Kitchen</button>
+        <button onclick="playReel(40)" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-emerald-700 text-stone-200 hover:text-white transition cursor-pointer">Lower Master</button>
+        <button onclick="playReel(52)" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-emerald-700 text-stone-200 hover:text-white transition cursor-pointer">Upstairs</button>
+        <button onclick="playReel(66.2)" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-emerald-700 text-stone-200 hover:text-white transition cursor-pointer">Upper Master</button>
+        <button onclick="playReel(76.3)" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-emerald-700 text-stone-200 hover:text-white transition cursor-pointer">Balcony & Terrace</button>
       </div>
     </div>
   </section>
@@ -358,21 +340,11 @@
   </div>
 
   <script>
-    const VIDEO_ID = "RDJpzQc1sfE";
-
-    function playWalkthrough(startSeconds) {
-      if (window.location.protocol === "file:") {
-        const url = startSeconds > 0
-          ? `https://youtu.be/${VIDEO_ID}?t=${startSeconds}`
-          : `https://youtu.be/${VIDEO_ID}`;
-        window.open(url, "_blank", "noopener,noreferrer");
-        return;
-      }
-      const iframe = document.getElementById("ytIframe");
-      const poster = document.getElementById("videoPoster");
-      iframe.src = `https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&rel=0&start=${startSeconds || 0}`;
-      iframe.classList.remove("hidden");
-      poster.classList.add("hidden");
+    function playReel(startSeconds) {
+      const v = document.getElementById("reel");
+      v.currentTime = startSeconds;
+      v.play().catch(() => {}); // a browser may refuse autoplay; the controls still work
+      v.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   </script>
 </body>
