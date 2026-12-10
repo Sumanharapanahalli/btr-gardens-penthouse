@@ -1,8 +1,9 @@
-# 53 BTR Gardens, Kudlu Main Road – Duplex Penthouse for Rent
+# 53 BTR Gardens, Kudlu Main Road – 3 BHK Duplex Penthouse for Rent
 
-Public listing website, hosted on GitHub Pages (branch `main`, root).
+Listing website, hosted on GitHub Pages (branch `main`, root).
 
-- `index.html` – the listing page
-- `hall.jpg` – hero photo
+- `index.html` – the page (no build step, no framework)
+- `photos/` – one photo per room, taken from the walkthrough video
+- `reel.mp4`, `reel-poster.jpg` – narrated video tour
 
-The printable TO-LET poster is kept locally, not in this repo.
+The printable posters are kept locally, not in this repo.
